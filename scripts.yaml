@@ -1,0 +1,54 @@
+rezimas_namie:
+  alias: Režimas - Namie
+  sequence:
+    - service: input_select.select_option
+      target: { entity_id: input_select.namo_rezimas }
+      data: { option: "Namie" }
+    - service: input_number.set_value
+      target: { entity_id: input_number.temp_setpoint }
+      data: { value: 21 }
+    - service: input_number.set_value
+      target: { entity_id: input_number.vent_lygis }
+      data: { value: 2 }
+
+rezimas_isvykes:
+  alias: Režimas - Išvykęs
+  sequence:
+    - service: input_select.select_option
+      target: { entity_id: input_select.namo_rezimas }
+      data: { option: "Isvykes" }
+    - service: input_number.set_value
+      target: { entity_id: input_number.temp_setpoint }
+      data: { value: 18 }
+    - service: input_number.set_value
+      target: { entity_id: input_number.vent_lygis }
+      data: { value: 1 }
+    # Vanduo OFF (pakeisk į savo vožtuvą)
+    - service: switch.turn_off
+      target: { entity_id: switch.vandens_voztuvas }
+
+rezimas_naktis:
+  alias: Režimas - Naktis
+  sequence:
+    - service: input_select.select_option
+      target: { entity_id: input_select.namo_rezimas }
+      data: { option: "Naktis" }
+    - service: input_number.set_value
+      target: { entity_id: input_number.temp_setpoint }
+      data: { value: 20 }
+    - service: input_number.set_value
+      target: { entity_id: input_number.vent_lygis }
+      data: { value: 1 }
+
+rezimas_sveciai:
+  alias: Režimas - Svečiai
+  sequence:
+    - service: input_select.select_option
+      target: { entity_id: input_select.namo_rezimas }
+      data: { option: "Sveciai" }
+    - service: input_number.set_value
+      target: { entity_id: input_number.temp_setpoint }
+      data: { value: 21.5 }
+    - service: input_number.set_value
+      target: { entity_id: input_number.vent_lygis }
+      data: { value: 3 }
